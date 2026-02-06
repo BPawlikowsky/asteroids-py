@@ -22,7 +22,7 @@ Assuming you have Python and all necessary dependencies installed (as per the Bo
 1. **Navigate to the project directory.**
 2. **Execute the main file:**
    ```bash
-   python3 main.py
+   uv run main.py
    ```
 
 ## About Boot.dev
