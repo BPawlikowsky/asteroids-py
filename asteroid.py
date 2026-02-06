@@ -1,6 +1,7 @@
 from circleshape import CircleShape
-from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS
+from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS, SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_event
+from utils import boundsCheck
 import pygame
 import random
 
@@ -9,13 +10,19 @@ class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
         self.radius = radius
+        self.screen_width = SCREEN_WIDTH / 2
+        self.screen_height = SCREEN_HEIGHT / 2
 
     def draw(self, screen):
+        self.screen_width = screen.get_width()
+        self.screen_height = screen.get_height()
         pygame.draw.circle(screen, "white", self.position,
                            self.radius, LINE_WIDTH)
 
     def update(self, dt):
         self.position += self.velocity * dt
+
+        boundsCheck(self)
 
     def split(self):
         self.kill()

@@ -50,6 +50,10 @@ def main():
 
     while True:
         log_state()
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_ESCAPE]:
+            sys.exit(0)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -64,7 +68,6 @@ def main():
         # Game over logic
         if game_state.game_over:
             screen.blit(game_over, (SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2))
-            keys = pygame.key.get_pressed()
 
             if keys[pygame.K_SPACE]:
                 player = Player(SCREEN_WIDTH / 2.0, SCREEN_HEIGHT / 2.0)
