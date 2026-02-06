@@ -2,6 +2,7 @@ from circleshape import CircleShape
 from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED, PLAYER_SHOOT_COOLDOWN_SECONDS
 from shot import Shot
 import pygame
+import numpy
 
 
 class Player(CircleShape):
@@ -9,6 +10,12 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
         self.cooldown = 0
+        self.acc = 0.0
+        signal = [(20, 20), (40, 40), (80, 80), (200, 200), (255, 255),
+                  (200, 200), (80, 80), (40, 40), (20, 20), (0, 0)] * 1105
+        sound = pygame.sndarray.make_sound(
+            numpy.array(signal, numpy.int16).reshape(-1, 2))
+        self.sound = sound
 
     # in the Player class
     def triangle(self):
@@ -40,6 +47,7 @@ class Player(CircleShape):
         if keys[pygame.K_SPACE]:
             if (self.cooldown <= 0):
                 self.shoot()
+                self.sound.play()
                 self.cooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
 
         if self.cooldown > 0:
